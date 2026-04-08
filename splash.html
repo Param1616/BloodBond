@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BloodBond - Connect to Save Lives</title>
+  <script>
+    // Check if this is the first visit in this session
+    if (!sessionStorage.getItem('visited')) {
+      // If first visit, set visited flag and go to animation
+      sessionStorage.setItem('visited', 'true');
+      window.location.href = 'logo start animatio.html';
+    } else {
+      // If already visited, go directly to index
+      window.location.href = 'index.html';
+    }
+  </script>
+</head>
+<body>
+  <!-- This page will not be visible as it immediately redirects -->
+</body>
+</html>

@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About BloodBond - Connect to Save Lives</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <style>
+        :root {
+            /* Light Mode Colors */
+            --primary-red: #ff3366;
+            --primary-red-dark: #d10b3c;
+            --primary-white: #fff;
+            --accent-red: #ff3366;
+            --accent-red2: #da2b54;
+            --accent-dark: #222;
+            --card-bg: #fff;
+            --gradient-1: linear-gradient(45deg, #ff3366, #fff5f7);
+            --gradient-2: linear-gradient(135deg, #ff3366 0%, #ea3761 100%);
+            --text-light: #222;
+            --text-dim: #888;
+            --border-light: #ffe0ea;
+            --shadow-red: 0 8px 40px #ff336622;
+            --shadow-card: 0 2px 24px #ff33661a;
+            --bg-color: #fff;
+            --nav-bg: rgba(255,255,255,0.95);
+            --card-border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Dark Mode Colors */
+        [data-theme="dark"] {
+            --primary-red: #ff3366;
+            --primary-red-dark: #ff1a4d;
+            --primary-white: #1a1a1a;
+            --accent-red: #ff3366;
+            --accent-red2: #ff6f91;
+            --accent-dark: #fff;
+            --card-bg: #1a1a1a;
+            --gradient-1: linear-gradient(45deg, #ff3366, #1a1a1a);
+            --gradient-2: linear-gradient(135deg, #ff3366 0%, #ff1a4d 100%);
+            --text-light: #fff;
+            --text-dim: #aaa;
+            --border-light: #333;
+            --shadow-red: 0 8px 40px #ff336622;
+            --shadow-card: 0 2px 24px rgba(255, 51, 102, 0.1);
+            --bg-color: #121212;
+            --nav-bg: rgba(18, 18, 18, 0.95);
+            --card-border: rgba(255, 255, 255, 0.05);
+        }
+
+        body { 
+            background: var(--bg-color); 
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Web3 Specific Styles */
+        .web3-button {
+            background: var(--gradient-2);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-red);
+        }
+
+        .web3-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .web3-button:hover::before {
+            left: 100%;
+        }
+
+        .web3-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 51, 102, 0.3);
+        }
+
+        /* Header and Navigation Styles */
+        header {
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: var(--nav-bg);
+            border-bottom: 1.5px solid var(--border-light);
+            box-shadow: 0 1.5px 16px #ff33661a;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        
+        .logo img {
+            height: 45px;
+            width: auto;
+            object-fit: contain;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        
+        .logo-text span:first-child {
+            color: var(--primary-red-dark);
+        }
+        
+        .logo-text span:last-child {
+            color: var(--primary-red-dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            margin: 0 20px;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 12px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .nav-links a i {
+            color: var(--primary-red);
+            font-size: 0.9rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Theme Toggle Button */
+        .theme-toggle {
+            position: relative;
+            z-index: 1000;
+            background: var(--card-bg);
+            border: 2px solid var(--primary-red);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-red);
+        }
+
+        .theme-toggle i {
+            color: var(--primary-red);
+            font-size: 1.4rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background: var(--primary-red);
+        }
+
+        .theme-toggle:hover i {
+            color: white;
+        }
+
+        /* Web3 Photo Frames Section */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin: 140px 0 60px;
+        }
+
+        .page-title h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #ff3366, #ff9933);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-title p {
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .photo-frame {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            background: var(--card-bg);
+            box-shadow: var(--shadow-card);
+            transition: all 0.4s ease;
+            border: 1px solid var(--card-border);
+            height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 51, 102, 0.2);
+            border-color: var(--primary-red);
+        }
+
+        .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.2), transparent);
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .photo-frame:hover::before {
+            opacity: 1;
+        }
+
+        .photo-image {
+            width: 100%;
+            height: 70%;
+            object-fit: cover;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-frame:hover .photo-image {
+            transform: scale(1.05);
+        }
+
+        .photo-content {
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            height: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .photo-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #ff3366, #ff9933);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .photo-desc {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2; /* Added for compatibility */
+            -webkit-box-orient: vertical;
+        }
+
+        /* Glow Effect */
+        .glow {
+            position: absolute;
+            width: 40%;
+            height: 40%;
+            background: radial-gradient(circle, rgba(255, 51, 102, 0.4), transparent 70%);
+            border-radius: 50%;
+            filter: blur(30px);
+            opacity: 0.5;
+            z-index: 0;
+            transition: all 0.5s ease;
+        }
+
+        .glow-1 { top: -10%; left: -10%; }
+        .glow-2 { bottom: -10%; right: -10%; }
+
+        .photo-frame:hover .glow {
+            opacity: 0.8;
+            transform: scale(1.2);
+        }
+
+        /* Footer Styles */
+        footer {
+            background: var(--primary-white);
+            padding: 60px 0;
+            border-top: 1.5px solid var(--border-light);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            padding: 0 20px;
+        }
+
+        .footer-info {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-info h3 {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .footer-info p {
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .footer-links h3 {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            color: var(--text-dim);
+            width: 100%;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title h1 {
+                font-size: 2.5rem;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header>
+        <nav>
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <img src="logo of capstone.png" alt="BloodBond Logo">
+                    <div class="logo-text">
+                        <span>Blood</span><span>Bond</span>
+                    </div>
+                </a>
+                <div class="nav-links">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+                    <a href="finddonor.html"><i class="fas fa-search"></i> Find Donors</a>
+                    <a href="hospitals.html"><i class="fas fa-hospital"></i> Hospitals</a>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="theme-toggle" id="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <a href="register.html" class="web3-button">Register Now</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Page Title -->
+            <div class="page-title" data-aos="fade-up">
+                <h1>About BloodBond</h1>
+                <p>Connecting blood donors with those in need through our innovative Web3 platform.</p>
+            </div>
+
+            <!-- Web3 Photo Frames with Role Designations -->
+            <div class="photo-grid">
+                <!-- Photo Frame 1: Donor Role -->
+                <div class="photo-frame" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glow glow-1"></div>
+                    <div class="glow glow-2"></div>
+                    <img src="https://images.unsplash.com/photo-1582719471384-894fbb16e074?q=80&w=1887&auto=format&fit=crop" alt="Blood Donor" class="photo-image">
+                    <div class="photo-content">
+                        <h3 class="photo-title">Blood Donors</h3>
+                        <p class="photo-desc">Create your donor profile, set your availability, and receive notifications when your blood type is needed in your area.</p>
+                    </div>
+                </div>
+
+                <!-- Photo Frame 2: Medical Coordinator -->
+                <div class="photo-frame" data-aos="fade-up" data-aos-delay="200">
+                    <div class="glow glow-1"></div>
+                    <div class="glow glow-2"></div>
+                    <img src="https://images.unsplash.com/photo-1666214280391-8ff5bd3c0bf0?q=80&w=1770&auto=format&fit=crop" alt="Medical Coordinator" class="photo-image">
+                    <div class="photo-content">
+                        <h3 class="photo-title">Medical Coordinators</h3>
+                        <p class="photo-desc">Manage donation requests, coordinate with hospitals, and ensure smooth communication between donors and recipients.</p>
+                    </div>
+                </div>
+
+                <!-- Photo Frame 3: Hospital Partner -->
+                <div class="photo-frame" data-aos="fade-up" data-aos-delay="300">
+                    <div class="glow glow-1"></div>
+                    <div class="glow glow-2"></div>
+                    <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1770&auto=format&fit=crop" alt="Hospital Partner" class="photo-image">
+                    <div class="photo-content">
+                        <h3 class="photo-title">Hospital Partners</h3>
+                        <p class="photo-desc">Register your hospital, post urgent blood requirements, and connect with verified donors in your locality through our platform.</p>
+                    </div>
+                </div>
+
+                <!-- Photo Frame 4: Patient Recipient -->
+                <div class="photo-frame" data-aos="fade-up" data-aos-delay="400">
+                    <div class="glow glow-1"></div>
+                    <div class="glow glow-2"></div>
+                    <img src="https://images.unsplash.com/photo-1527613426441-4da17471b66d?q=80&w=1752&auto=format&fit=crop" alt="Patient" class="photo-image">
+                    <div class="photo-content">
+                        <h3 class="photo-title">Patient Recipients</h3>
+                        <p class="photo-desc">Find matching blood donors quickly during emergencies and maintain records of past donations for future reference.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-info">
+                <h3>BloodBond</h3>
+                <p>Connecting blood donors with those in need through our innovative Web3 platform.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="finddonor.html">Find Donors</a></li>
+                    <li><a href="hospitals.html">Hospitals</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Resources</h3>
+                <ul>
+                    <li><a href="#">Blood Donation FAQs</a></li>
+                    <li><a href="#">Donation Process</a></li>
+                    <li><a href="#">Eligibility Criteria</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-links">
+                <h3>Contact</h3>
+                <ul>
+                    <li><a href="mailto:info@bloodbond.com">info@bloodbond.com</a></li>
+                    <li><a href="tel:+1234567890">+123 456 7890</a></li>
+                </ul>
+            </div>
+            
+            <div class="copyright">
+                <p>© 2025 BloodBond. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Theme Toggle Functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('i');
+        const currentTheme = localStorage.getItem('theme');
+
+        // Apply saved theme if available
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            updateThemeIcon(currentTheme);
+        }
+
+        themeToggle.addEventListener('click', () => {
+            let theme = 'light';
+            if (document.documentElement.getAttribute('data-theme') === 'light') {
+                theme = 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem('theme', theme);
+            updateThemeIcon(theme);
+        });
+
+        function updateThemeIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        }
+    </script>
+</body>
+</html>

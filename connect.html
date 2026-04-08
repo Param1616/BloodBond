@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect Wallet - BloodBond</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Favicon -->
+    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    <style>
+        :root {
+            /* Light Mode Colors */
+            --primary-red: #ff3366;
+            --primary-red-dark: #d10b3c;
+            --primary-white: #fff;
+            --accent-red: #ff3366;
+            --accent-red2: #da2b54;
+            --accent-dark: #222;
+            --card-bg: #fff;
+            --gradient-1: linear-gradient(45deg, #ff3366, #fff5f7);
+            --gradient-2: linear-gradient(135deg, #ff3366 0%, #ea3761 100%);
+            --text-light: #222;
+            --text-dim: #888;
+            --border-light: #ffe0ea;
+            --shadow-red: 0 8px 40px #ff336622;
+            --shadow-card: 0 2px 24px #ff33661a;
+            --bg-color: #fff;
+            --nav-bg: rgba(255,255,255,0.95);
+            --card-border: rgba(255, 255, 255, 0.1);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --secondary-color: #3399ff;
+            --metamask-color: #f6851b;
+        }
+        
+        /* Dark Mode Colors */
+        [data-theme="dark"] {
+            --primary-red: #ff3366;
+            --primary-red-dark: #ff1a4d;
+            --primary-white: #1a1a1a;
+            --accent-red: #ff3366;
+            --accent-red2: #ff6f91;
+            --accent-dark: #fff;
+            --card-bg: #1a1a1a;
+            --gradient-1: linear-gradient(45deg, #ff3366, #1a1a1a);
+            --gradient-2: linear-gradient(135deg, #ff3366 0%, #ff1a4d 100%);
+            --text-light: #fff;
+            --text-dim: #aaa;
+            --border-light: #333;
+            --shadow-red: 0 8px 40px #ff336622;
+            --shadow-card: 0 2px 24px rgba(255, 51, 102, 0.1);
+            --bg-color: #121212;
+            --nav-bg: rgba(18, 18, 18, 0.95);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border-color: rgba(255, 255, 255, 0.1);
+            --secondary-color: #3399ff;
+            --metamask-color: #f6851b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        /* Navigation Styles */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            position: relative;
+            z-index: 100;
+            background: var(--nav-bg);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-light);
+        }
+
+        .logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .logo-text span:first-child {
+            color: var(--primary-red);
+        }
+
+        .logo-text span:last-child {
+            color: var(--text-light);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .nav-links a i {
+            margin-right: 5px;
+            color: var(--primary-red);
+        }
+
+        .nav-links a:hover {
+            color: var(--text-light);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 80%;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            margin-right: auto; /* Pushes everything else to the right */
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            background: rgba(255, 51, 102, 0.1);
+        }
+
+        .theme-toggle i {
+            color: var(--primary-red);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(180deg);
+            background: var(--primary-red);
+        }
+
+        .theme-toggle:hover i {
+            color: white;
+        }
+
+        /* Profile Icon */
+        .profile-icon {
+            background: rgba(30,34,54,0.95); 
+            border-radius: 50%; 
+            width: 40px; 
+            height: 40px; 
+            box-shadow: 0 4px 32px rgba(51, 153, 255, 0.33); 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            cursor: pointer; 
+            border: 2px solid #3399ff; 
+            transition: all 0.3s ease;
+        }
+
+        .profile-icon i {
+            font-size: 1.6rem; 
+            color: #fff; 
+            filter: drop-shadow(0 0 8px rgba(51, 153, 255, 0.5));
+        }
+
+        .profile-icon.active {
+            border-color: var(--primary-red);
+            box-shadow: 0 4px 32px rgba(255, 51, 102, 0.33);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--card-bg);
+                padding: 20px;
+                box-shadow: var(--shadow-card);
+                z-index: 100;
+            }
+            .nav-links.active { display: flex; }
+        }
+
+        .wallet-connect-section {
+            padding: 80px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 16px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dim);
+            max-width: 600px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .wallet-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border-light);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: var(--shadow-card);
+        }
+
+        .wallet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-red), var(--secondary-color));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .wallet-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .wallet-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-red);
+            border-color: var(--primary-red);
+        }
+
+        .wallet-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #F6851B, #E4761B);
+            color: white;
+        }
+
+        .wallet-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .wallet-description {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .connect-button {
+            background: var(--gradient-2);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 1rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-red);
+        }
+
+        .connect-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                transparent,
+                rgba(255, 255, 255, 0.2),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .connect-button:hover::before {
+            left: 100%;
+        }
+
+        .connect-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 51, 102, 0.3);
+        }
+
+        .connect-button.connecting {
+            background: rgba(246, 133, 27, 0.1);
+            border-color: var(--metamask-color);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .connect-button.connecting::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            from { left: -100%; }
+            to { left: 100%; }
+        }
+
+        /* Connection Status */
+        .connection-status {
+            margin-top: 40px;
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            margin: 30px auto 0;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-card);
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .connection-status::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--success);
+            border-radius: 16px 16px 0 0;
+        }
+
+        .connection-status.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .status-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .status-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .status-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--success);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .status-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        .info-value {
+            font-weight: 500;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .copy-address {
+            background: transparent;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            font-size: 0.9rem;
+            padding: 3px;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .copy-address:hover {
+            background: rgba(51, 153, 255, 0.1);
+        }
+
+        .status-actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-button {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .disconnect-button {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .disconnect-button:hover {
+            background: rgba(239, 68, 68, 0.2);
+        }
+
+        .donate-button {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .donate-button:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--card-bg);
+            color: var(--text-light);
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 1000;
+            transition: bottom 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .notification.show {
+            bottom: 20px;
+        }
+
+        .notification-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+
+        .notification-icon.success {
+            background: var(--success);
+            color: white;
+        }
+
+        .notification-icon.error {
+            background: var(--error);
+            color: white;
+        }
+
+        .notification-message {
+            font-size: 0.95rem;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .loading-spinner {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary-color);
+            border-left-color: var(--secondary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .section-subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav>
+            <div class="nav-left">
+                <a href="index.html" class="logo">
+                    <img src="logo of capstone.png" alt="BloodBond Logo">
+                    <div class="logo-text">
+                        <span>Blood</span><span>Bond</span>
+                    </div>
+                </a>
+            </div>
+            
+            <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="about.html"><i class="fas fa-users"></i> About Us</a>
+                <a href="hospitals.html"><i class="fas fa-hospital"></i> Hospitals</a>
+                <a href="index.html#features"><i class="fas fa-star"></i> Features</a>
+                <a href="index.html#process"><i class="fas fa-cogs"></i> How It Works</a>
+                <a href="index.html#faq"><i class="fas fa-question-circle"></i> FAQ</a>
+                <a href="register.html"><i class="fas fa-user-plus"></i> Register</a>
+            </div>
+            
+            <div class="nav-right">
+                <!-- Theme Toggle -->
+                <div class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </div>
+                
+                <!-- Profile Icon -->
+                <a href="profile.html" id="profileIcon" class="profile-icon" title="My Profile">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
+        </nav>
+
+        <main class="wallet-connect-section">
+            <h1 class="section-title">Connect Your Wallet</h1>
+            <p class="section-subtitle">
+                Connect your cryptocurrency wallet to donate and support BloodBond's mission to save lives through blood donation.
+            </p>
+
+            <div class="wallet-card" id="metamaskCard">
+                <div class="wallet-icon">
+                    <i class="fab fa-ethereum"></i>
+                </div>
+                <h3 class="wallet-name">MetaMask</h3>
+                <p class="wallet-description">
+                    Connect to your MetaMask wallet to donate cryptocurrency and support our mission. Your contribution helps save lives.
+                </p>
+                <button class="connect-button" id="connectMetamask">
+                    <i class="fas fa-wallet"></i> Connect MetaMask
+                </button>
+            </div>
+
+            <div class="connection-status" id="connectionStatus">
+                <div class="status-header">
+                    <div class="status-title">
+                        <div class="status-icon">
+                            <i class="fas fa-check"></i>
+                        </div>
+                        Wallet Connected
+                    </div>
+                    <span id="walletType">MetaMask</span>
+                </div>
+
+                <div class="status-info">
+                    <div class="info-row">
+                        <span class="info-label">Address</span>
+                        <div class="info-value">
+                            <span id="walletAddress">0x1234...5678</span>
+                            <button class="copy-address" id="copyAddress">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Network</span>
+                        <span class="info-value" id="networkName">Ethereum Mainnet</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Balance</span>
+                        <span class="info-value" id="walletBalance">0.00 ETH</span>
+                    </div>
+                </div>
+
+                <div class="status-actions">
+                    <button class="action-button disconnect-button" id="disconnectWallet">
+                        <i class="fas fa-sign-out-alt"></i> Disconnect
+                    </button>
+                    <button class="action-button donate-button" id="donateButton">
+                        <i class="fas fa-hand-holding-heart"></i> Donate 0.01 ETH
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme Toggle Functionality
+            const themeToggle = document.getElementById('themeToggle');
+            const htmlElement = document.documentElement;
+            
+            // Check for saved theme preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme) {
+                htmlElement.setAttribute('data-theme', savedTheme);
+                updateThemeIcon(savedTheme);
+            }
+            
+            // Toggle theme when clicked
+            if (themeToggle) {
+                themeToggle.addEventListener('click', function() {
+                    const currentTheme = htmlElement.getAttribute('data-theme');
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    
+                    htmlElement.setAttribute('data-theme', newTheme);
+                    localStorage.setItem('theme', newTheme);
+                    updateThemeIcon(newTheme);
+                });
+            }
+            
+            // Update theme icon based on current theme
+            function updateThemeIcon(theme) {
+                if (!themeToggle) return;
+                
+                const icon = themeToggle.querySelector('i');
+                if (theme === 'dark') {
+                    icon.className = 'fas fa-sun';
+                } else {
+                    icon.className = 'fas fa-moon';
+                }
+            }
+            
+            // Mobile menu toggle
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            if (menuToggle && navLinks) {
+                menuToggle.addEventListener('click', function() {
+                    navLinks.classList.toggle('active');
+                });
+            }
+            // Elements
+            const connectButton = document.getElementById('connectMetamask');
+            const connectionStatus = document.getElementById('connectionStatus');
+            const walletAddress = document.getElementById('walletAddress');
+            const networkName = document.getElementById('networkName');
+            const walletBalance = document.getElementById('walletBalance');
+            const copyAddressBtn = document.getElementById('copyAddress');
+            const disconnectWalletBtn = document.getElementById('disconnectWallet');
+            const donateButton = document.getElementById('donateButton');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+
+            // Check for existing wallet connection
+            checkExistingConnection();
+
+            // Event listeners
+            connectButton.addEventListener('click', connectMetamask);
+            copyAddressBtn.addEventListener('click', copyWalletAddress);
+            disconnectWalletBtn.addEventListener('click', disconnectWallet);
+            donateButton.addEventListener('click', donate);
+
+            // Check for existing connection
+            function checkExistingConnection() {
+                const walletData = JSON.parse(localStorage.getItem('walletConnection') || '{}');
+                if (walletData.connected && walletData.address) {
+                    walletAddress.textContent = formatAddress(walletData.address);
+                    networkName.textContent = walletData.network || 'Ethereum Mainnet';
+                    walletBalance.textContent = walletData.balance ? `${walletData.balance} ETH` : '0.00 ETH';
+                    connectionStatus.classList.add('active');
+                    
+                    // Update wallet info if ethereum is available
+                    if (typeof window.ethereum !== 'undefined') {
+                        updateWalletInfo(walletData.address);
+                    }
+                }
+            }
+
+            // Connect to MetaMask
+            async function connectMetamask() {
+                // Check if MetaMask is installed
+                if (typeof window.ethereum === 'undefined') {
+                    showNotification('Please install MetaMask to connect', 'error');
+                    window.open('https://metamask.io/download.html', '_blank');
+                    return;
+                }
+
+                try {
+                    // Show connecting state
+                    connectButton.classList.add('connecting');
+                    connectButton.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Connecting...';
+                    
+                    // Request account access
+                    const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                    const account = accounts[0];
+                    
+                    if (account) {
+                        // Update UI with account info
+                        await updateWalletInfo(account);
+                        
+                        // Save connection data
+                        const walletData = {
+                            connected: true,
+                            address: account,
+                            type: 'MetaMask',
+                            timestamp: Date.now()
+                        };
+                        localStorage.setItem('walletConnection', JSON.stringify(walletData));
+                        
+                        // Show connection status
+                        connectionStatus.classList.add('active');
+                        
+                        // Show success notification
+                        showNotification('Wallet connected successfully!', 'success');
+                        
+                        // Update button state
+                        connectButton.classList.remove('connecting');
+                        connectButton.innerHTML = '<i class="fas fa-check-circle"></i> Connected';
+                        connectButton.disabled = true;
+                        
+                        // Add event listeners for account changes
+                        window.ethereum.on('accountsChanged', handleAccountsChanged);
+                        window.ethereum.on('chainChanged', handleChainChanged);
+                    }
+                } catch (error) {
+                    console.error('Error connecting to MetaMask:', error);
+                    showNotification(error.message || 'Failed to connect wallet', 'error');
+                    
+                    // Reset button state
+                    connectButton.classList.remove('connecting');
+                    connectButton.innerHTML = '<i class="fas fa-wallet"></i> Connect MetaMask';
+                }
+            }
+
+            // Update wallet info
+            async function updateWalletInfo(account) {
+                try {
+                    // Format address
+                    walletAddress.textContent = formatAddress(account);
+                    
+                    // Get network
+                    const chainId = await window.ethereum.request({ method: 'eth_chainId' });
+                    const network = getNetworkName(chainId);
+                    networkName.textContent = network;
+                    
+                    // Get balance
+                    const balance = await window.ethereum.request({
+                        method: 'eth_getBalance',
+                        params: [account, 'latest']
+                    });
+                    
+                    const ethBalance = (parseInt(balance, 16) / 1e18).toFixed(4);
+                    walletBalance.textContent = `${ethBalance} ETH`;
+                    
+                    // Update saved data
+                    const walletData = JSON.parse(localStorage.getItem('walletConnection') || '{}');
+                    walletData.balance = ethBalance;
+                    walletData.network = network;
+                    localStorage.setItem('walletConnection', JSON.stringify(walletData));
+                } catch (error) {
+                    console.error('Error updating wallet info:', error);
+                }
+            }
+
+            // Handle account changes
+            function handleAccountsChanged(accounts) {
+                if (accounts.length === 0) {
+                    // User disconnected all accounts
+                    disconnectWallet();
+                } else {
+                    // Account changed, update UI
+                    updateWalletInfo(accounts[0]);
+                    showNotification('Account changed', 'success');
+                }
+            }
+
+            // Handle chain changes
+            function handleChainChanged() {
+                // Reload the page when chain changes
+                window.location.reload();
+            }
+
+            // Copy wallet address
+            async function copyWalletAddress() {
+                const address = walletAddress.textContent;
+                try {
+                    await navigator.clipboard.writeText(address);
+                    showNotification('Address copied to clipboard!', 'success');
+                } catch (error) {
+                    console.error('Failed to copy address:', error);
+                    showNotification('Failed to copy address', 'error');
+                }
+            }
+
+            // Disconnect wallet
+            function disconnectWallet() {
+                // Remove saved connection
+                localStorage.removeItem('walletConnection');
+                
+                // Hide connection status
+                connectionStatus.classList.remove('active');
+                
+                // Reset connect button
+                connectButton.classList.remove('connecting');
+                connectButton.innerHTML = '<i class="fas fa-wallet"></i> Connect MetaMask';
+                connectButton.disabled = false;
+                
+                // Remove event listeners
+                if (window.ethereum) {
+                    window.ethereum.removeListener('accountsChanged', handleAccountsChanged);
+                    window.ethereum.removeListener('chainChanged', handleChainChanged);
+                }
+                
+                // Show notification
+                showNotification('Wallet disconnected', 'success');
+            }
+
+            // Donate function
+            async function donate() {
+                if (typeof window.ethereum === 'undefined') {
+                    showNotification('MetaMask not detected', 'error');
+                    return;
+                }
+                
+                try {
+                    // Show loading
+                    loadingOverlay.classList.add('active');
+                    
+                    // Get accounts
+                    const accounts = await window.ethereum.request({ method: 'eth_accounts' });
+                    if (accounts.length === 0) {
+                        showNotification('Please connect your wallet first', 'error');
+                        loadingOverlay.classList.remove('active');
+                        return;
+                    }
+                    
+                    // Donation amount: 0.01 ETH
+                    const amount = '0x' + (0.01 * 1e18).toString(16);
+                    
+                    // BloodBond organization wallet (example address)
+                    const recipient = '0x742d35Cc6634C0532925a3b844Bc454e4438f44e';
+                    
+                    // Transaction parameters
+                    const txParams = {
+                        from: accounts[0],
+                        to: recipient,
+                        value: amount,
+                        gas: '0x5208' // 21000 gas (standard transaction)
+                    };
+                    
+                    // Send transaction
+                    const txHash = await window.ethereum.request({
+                        method: 'eth_sendTransaction',
+                        params: [txParams]
+                    });
+                    
+                    // Save donation to history
+                    const donations = JSON.parse(localStorage.getItem('donations') || '[]');
+                    donations.push({
+                        txHash: txHash,
+                        amount: '0.01 ETH',
+                        timestamp: new Date().toISOString()
+                    });
+                    localStorage.setItem('donations', JSON.stringify(donations));
+                    
+                    // Update wallet info
+                    await updateWalletInfo(accounts[0]);
+                    
+                    // Show success
+                    showNotification('Thank you for your donation!', 'success');
+                } catch (error) {
+                    console.error('Donation error:', error);
+                    showNotification(error.message || 'Donation failed', 'error');
+                } finally {
+                    loadingOverlay.classList.remove('active');
+                }
+            }
+
+            // Helper Functions
+            function formatAddress(address) {
+                return address.slice(0, 6) + '...' + address.slice(-4);
+            }
+
+            function getNetworkName(chainId) {
+                const networks = {
+                    '0x1': 'Ethereum Mainnet',
+                    '0x3': 'Ropsten Testnet',
+                    '0x4': 'Rinkeby Testnet',
+                    '0x5': 'Goerli Testnet',
+                    '0x2a': 'Kovan Testnet',
+                    '0x89': 'Polygon Mainnet',
+                    '0x13881': 'Polygon Mumbai'
+                };
+                return networks[chainId] || 'Unknown Network';
+            }
+
+            function showNotification(message, type = 'success') {
+                // Remove existing notification
+                const existingNotification = document.querySelector('.notification');
+                if (existingNotification) {
+                    document.body.removeChild(existingNotification);
+                }
+                
+                // Create new notification
+                const notification = document.createElement('div');
+                notification.className = 'notification';
+                notification.innerHTML = `
+                    <div class="notification-icon ${type}">
+                        <i class="fas ${type === 'success' ? 'fa-check' : 'fa-exclamation'}"></i>
+                    </div>
+                    <div class="notification-message">${message}</div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Show notification
+                setTimeout(() => {
+                    notification.classList.add('show');
+                }, 10);
+                
+                // Hide notification
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 300);
+                }, 3000);
+            }
+        });
+    </script>
